@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #F5F1E8;
+  --color-obsidian: #101010;
+  --color-charcoal: #292929;
+  --color-gold: #B49A68;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F1E8;
+    color: #101010;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle, GPU-composited interactive feedback across existing buttons without altering size, color, or shape */
+  button:not(:disabled),
+  a[href] {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.985);
+  }
+}
+
+/* ================================
+   ZEVRN Premium Motion Keyframes
+   Compositor-only (transform / opacity) for smooth 60 FPS
+   ================================ */
+
+@keyframes zevrn-loader-wordmark {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zevrn-loader-line {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes zevrn-loader-bar {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+  }
+}
+
+@keyframes zevrn-page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zevrn-dropdown-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zevrn-modal-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes zevrn-modal-panel-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zevrn-cart-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22);
+  }
+  70% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes zevrn-toast-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zevrn-img-fade {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes zevrn-hero-image-settle {
+  0% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Branded Cinematic Split-Curtain Reveal Classes */
+@keyframes zevrn-curtain-logo-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    letter-spacing: 0.44em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: 0.34em;
+  }
+}
+
+@keyframes zevrn-curtain-sub-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zevrn-curtain-seam-vertical {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0.55;
+  }
+}
+
+.zevrn-curtain-root {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.zevrn-curtain-panel {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 920ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.zevrn-curtain-panel-left {
+  width: calc(50% + 1px);
+  transform: translate3d(0, 0, 0);
+}
+
+.zevrn-curtain-panel-left.is-open {
+  transform: translate3d(-101%, 0, 0);
+}
+
+.zevrn-curtain-panel-right {
+  width: calc(50% + 1px);
+  transform: translate3d(0, 0, 0);
+}
+
+.zevrn-curtain-panel-right.is-open {
+  transform: translate3d(101%, 0, 0);
+}
+
+.zevrn-curtain-edge-glow {
+  transition: opacity 420ms ease-out;
+}
+
+.zevrn-curtain-content {
+  will-change: opacity, transform;
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zevrn-curtain-content.is-exiting {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.98);
+}
+
+.zevrn-curtain-seam-v {
+  transform-origin: center;
+  animation: zevrn-curtain-seam-vertical 620ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.zevrn-curtain-logo-in {
+  animation: zevrn-curtain-logo-in 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zevrn-loader {
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), visibility 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zevrn-loader-wordmark {
+  animation: zevrn-loader-wordmark 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zevrn-loader-sub {
+  opacity: 0;
+  animation: zevrn-curtain-sub-in 620ms cubic-bezier(0.22, 1, 0.36, 1) 220ms forwards;
+}
+
+.zevrn-loader-hairline {
+  transform-origin: center;
+  animation: zevrn-loader-line 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.zevrn-loader-indicator {
+  animation: zevrn-loader-bar 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Page Transition States */
+.zevrn-page-enter {
+  animation: zevrn-page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zevrn-page-exit {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+
+.zevrn-page-steady {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scroll Reveal Classes (compositor-only) */
+.zevrn-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.zevrn-reveal-image {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(1.02);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.zevrn-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Stagger Delay Utility Classes */
+.zevrn-delay-0 { transition-delay: 0ms; }
+.zevrn-delay-1 { transition-delay: 65ms; }
+.zevrn-delay-2 { transition-delay: 130ms; }
+.zevrn-delay-3 { transition-delay: 195ms; }
+.zevrn-delay-4 { transition-delay: 260ms; }
+.zevrn-delay-5 { transition-delay: 325ms; }
+.zevrn-delay-6 { transition-delay: 390ms; }
+
+/* Interactive Micro-Animations */
+.zevrn-dropdown-in {
+  animation: zevrn-dropdown-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zevrn-modal-backdrop {
+  animation: zevrn-modal-backdrop-in 220ms ease-out both;
+}
+
+.zevrn-modal-panel {
+  animation: zevrn-modal-panel-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zevrn-cart-bump {
+  display: inline-block;
+  animation: zevrn-cart-bump 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zevrn-toast-in {
+  animation: zevrn-toast-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zevrn-img-fade {
+  animation: zevrn-img-fade 320ms ease-out both;
+}
+
+.zevrn-hero-settle {
+  animation: zevrn-hero-image-settle 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Full Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .zevrn-reveal,
+  .zevrn-reveal-image {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
